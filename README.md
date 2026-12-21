@@ -29,6 +29,7 @@ ReproTape runs a real **Google Chrome / Playwright** engine behind an Atlassian 
 
 ## Live Endpoints & Demo Scenarios
 
+- **Public Demo Video (YouTube)**: [https://www.youtube.com/watch?v=38rFmQ2c-VY](https://www.youtube.com/watch?v=38rFmQ2c-VY) (`2m 19s`, 1080p interactive walkthrough)
 - Remote Agent Base URL: `https://reprotape.prince.sh`
 - Health Check: `https://reprotape.prince.sh/health`
 - Live Self-Test: `https://reprotape.prince.sh/api/selftest`
@@ -37,6 +38,16 @@ ReproTape runs a real **Google Chrome / Playwright** engine behind an Atlassian 
   - Checkout Mobile (`390x844`): `https://demo.reprotape.prince.sh/checkout-broken` vs `/checkout-fixed`
   - Pricing Desktop (`1280x800`): `https://demo.reprotape.prince.sh/pricing-broken` vs `/pricing-fixed`
   - Settings Overlay (`1280x760`): `https://demo.reprotape.prince.sh/settings-broken` vs `/settings-fixed`
+
+## Gallery
+
+| Checkout Mobile Split Curtain | Pricing Desktop Overflow + Broken Badge |
+|---|---|
+| ![Checkout Curtain](assets/screen-checkout-curtain.png) | ![Pricing Desktop](assets/screen-pricing-desktop.png) |
+
+| Settings Toast Blocking CTA | Verify Fix + Self-Test 4/4 PASS |
+|---|---|
+| ![Settings Overlay](assets/screen-settings-overlay.png) | ![Verify Clean](assets/screen-verify-clean.png) |
 
 ## Local Verification & Deploy
 

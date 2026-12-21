@@ -7,5 +7,6 @@
 - **Live Backend**: `https://reprotape.prince.sh` (`reprotape.service` systemd on `31.97.202.108`)
 - **Live Demo Targets**: `https://demo.reprotape.prince.sh` (`/checkout-broken`, `/checkout-fixed`, `/pricing-broken`, `/pricing-fixed`, `/settings-broken`, `/settings-fixed`)
 - **Reference Jira URL**: `https://recalldrill-prince26.atlassian.net/jira/apps/c010003c-d0ad-48b6-ba12-0640491c6517/8630c07d-6f24-4085-87de-c2bbd4066f23`
-- **GitHub Repo**: `https://github.com/princejain756/reprotape` (pending push)
+- **Public Demo Video**: `https://www.youtube.com/watch?v=38rFmQ2c-VY` (`@princejain756`, `Public`, `139.29s`, `1920x1080`, Kokoro TTS + Groq Whisper verified)
+- **GitHub Repo**: `https://github.com/princejain756/reprotape` (`f8dd607`+)
 - **Devpost Target**: `Apps for Software Teams` + `Best Agents - Rovo/Assignable agents`
