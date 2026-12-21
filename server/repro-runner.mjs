@@ -99,7 +99,7 @@ async function detectDomDefects(page) {
         severity: "HIGH",
         confidence: "HIGH",
         message: `Document overflows viewport horizontally by ${overflowPx}px (${document.documentElement.scrollWidth}px vs ${vw}px).`,
-        rect: { x: vw - 12, y: 0, width: 12, height: Math.min(vh, 140) },
+        rect: { x: vw - 18, y: 0, width: 18, height: vh },
         targetSelector: "document.documentElement",
         blockerSelector: "",
         overlapAreaPx: 0,
@@ -301,6 +301,7 @@ export async function runReproduction({ scenarioId, mode = "broken", customUrl, 
       }
       await page.waitForTimeout(350);
     }
+    await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
     const frame3 = await page.screenshot({ type: "jpeg", quality: 64 });
     filmstrip.push({
       step: 3,

@@ -68,6 +68,30 @@ const SCENARIOS = [
   { id: "settings", label: "Settings Overlay" },
 ] as const;
 
+const SCENARIO_SLIDER: Record<string, number> = {
+  checkout: 62,
+  pricing: 52,
+  settings: 56,
+};
+
+const SCENARIO_META: Record<string, { key: string; summary: string; twgSummary: string }> = {
+  checkout: {
+    key: "DEV-21",
+    summary: "Mobile checkout promo overlaps CTA",
+    twgSummary: "Checkout regression linked to release sprint and mobile QA spec.",
+  },
+  pricing: {
+    key: "DEV-24",
+    summary: "Pricing overflow and broken badge image",
+    twgSummary: "Pricing layout bug tied to desktop grid update and asset CDN migration.",
+  },
+  settings: {
+    key: "DEV-27",
+    summary: "Maintenance toast blocks Save Changes",
+    twgSummary: "Settings z-index clash linked to notification banner rollout.",
+  },
+};
+
 export function App() {
   const [scenarioId, setScenarioId] = useState<string>("checkout");
   const [dual, setDual] = useState<DualResult | null>(null);
@@ -76,7 +100,7 @@ export function App() {
   const [issueKey, setIssueKey] = useState<string | null>(null);
   const [issueSummary, setIssueSummary] = useState<string>("");
   const [customUrl, setCustomUrl] = useState<string>("https://demo.reprotape.prince.sh/checkout-broken");
-  const [slider, setSlider] = useState<number>(52);
+  const [slider, setSlider] = useState<number>(62);
   const [activeFrameIdx, setActiveFrameIdx] = useState<number>(2);
   const [selectedDefectIdx, setSelectedDefectIdx] = useState<number>(0);
   const [busy, setBusy] = useState<boolean>(false);
@@ -94,6 +118,7 @@ export function App() {
         const res: any = await invoke("bootstrap", {});
         if (cancel) return;
         setScenarioId(res.inferredScenario || "checkout");
+        setSlider(SCENARIO_SLIDER[res.inferredScenario || "checkout"] ?? 62);
         setDual(res.dual);
         setTwg(res.twgContext);
         setIssueKey(res.issueKey || null);
@@ -115,6 +140,7 @@ export function App() {
     setErrorMsg("");
     setStatusMsg("");
     setScenarioId(nextId);
+    setSlider(SCENARIO_SLIDER[nextId] ?? 56);
     setViewState("dual");
     setCustomReport(null);
     setSelectedDefectIdx(0);
@@ -123,6 +149,11 @@ export function App() {
       const res: any = await invoke("runScenario", { scenarioId: nextId });
       setDual(res.dual);
       setTwg(res.twgContext);
+      const scMeta = SCENARIO_META[nextId];
+      if (scMeta) {
+        setIssueKey(scMeta.key);
+        setIssueSummary(scMeta.summary);
+      }
       setCustomUrl(`https://demo.reprotape.prince.sh/${nextId}-broken`);
       setStatusMsg(`Captured ${res.dual.scenario.title} live in headless Chrome.`);
     } catch (err: any) {
@@ -148,10 +179,12 @@ export function App() {
       } else if (mode === "fixed") {
         setViewState("fixed");
         setSlider(0);
+        setCustomUrl(`https://demo.reprotape.prince.sh/${scenarioId}-fixed`);
         if (dual) setDual({ ...dual, fixed: res });
       } else {
         setViewState("dual");
-        setSlider(56);
+        setSlider(SCENARIO_SLIDER[scenarioId] ?? 56);
+        setCustomUrl(`https://demo.reprotape.prince.sh/${scenarioId}-broken`);
         if (dual) setDual({ ...dual, broken: res });
       }
       setStatusMsg(
@@ -233,7 +266,7 @@ export function App() {
           <div>
             <div className="brand-name">ReproTape</div>
             <div className="brand-tag">
-              {issueKey ? `${issueKey}: ${issueSummary.slice(0, 48)}` : "Autonomous Headless Chromium Bug Reproducer"}
+              {issueKey ? `${issueKey}: ${issueSummary}` : "Autonomous Headless Chromium Bug Reproducer"}
             </div>
           </div>
         </div>
@@ -305,53 +338,74 @@ export function App() {
                 ) : null}
               </div>
             ) : (
-              <div className={`curtain-frame ${isMobile ? "mobile" : "desktop"}`}>
-                {/* Base layer: Fixed clean build */}
-                {viewState === "dual" && fixedReport?.imageDataUrl ? (
-                  <img className="curtain-img" src={fixedReport.imageDataUrl} alt="Fixed build" />
-                ) : (
-                  <img className="curtain-img" src={activeFrameImg} alt="Captured build" />
-                )}
-
-                {/* Clipped overlay: Broken build */}
-                {viewState === "dual" && brokenReport?.imageDataUrl ? (
-                  <div
-                    className="curtain-overlay"
-                    style={{ clipPath: `inset(0 ${100 - slider}% 0 0)` }}
-                  >
-                    <img className="curtain-img" src={brokenReport.imageDataUrl} alt="Broken build" />
-                    {boxedDefects.map((d, idx) => {
-                      const r = d.rect!;
-                      const left = (r.x / vp.width) * 100;
-                      const top = (r.y / vp.height) * 100;
-                      const width = (r.width / vp.width) * 100;
-                      const height = (r.height / vp.height) * 100;
-                      return (
-                        <div
-                          key={idx}
-                          className={`defect-box ${selectedDefectIdx === idx ? "selected" : ""}`}
-                          style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }}
-                          onClick={() => setSelectedDefectIdx(idx)}
-                          title={d.message}
-                        >
-                          <span className="defect-tag">
-                            {d.kind === "INTERACTIVE_OVERLAP" ? `BLOCKED ${d.overlapAreaPx}px²` : d.kind}
-                          </span>
-                        </div>
-                      );
-                    })}
+              <div className="curtain-stack">
+                {viewState === "dual" ? (
+                  <div className="curtain-bar">
+                    <span className="side-label left">BROKEN BUILD</span>
+                    <span className="side-label right">FIXED BUILD</span>
                   </div>
                 ) : null}
+                <div className={`curtain-frame ${isMobile ? "mobile" : "desktop"}`}>
+                  {/* Base layer: Fixed clean build */}
+                  {viewState === "dual" && fixedReport?.imageDataUrl ? (
+                    <img className="curtain-img" src={fixedReport.imageDataUrl} alt="Fixed build" />
+                  ) : (
+                    <img className="curtain-img" src={activeFrameImg} alt="Captured build" />
+                  )}
 
-                {viewState === "dual" ? (
-                  <>
+                  {/* Clipped overlay: Broken build */}
+                  {viewState === "dual" && brokenReport?.imageDataUrl ? (
+                    <div
+                      className="curtain-overlay"
+                      style={{ clipPath: `inset(0 ${100 - slider}% 0 0)` }}
+                    >
+                      <img className="curtain-img" src={brokenReport.imageDataUrl} alt="Broken build" />
+                      {boxedDefects.map((d, idx) => {
+                        const r = d.rect!;
+                        const left = (r.x / vp.width) * 100;
+                        const top = (r.y / vp.height) * 100;
+                        const width = (r.width / vp.width) * 100;
+                        const height = (r.height / vp.height) * 100;
+                        const isOverflow = d.kind === "HORIZONTAL_OVERFLOW";
+                        const isBrokenImg = d.kind === "BROKEN_IMAGE";
+                        const isOverlap = d.kind === "INTERACTIVE_OVERLAP";
+                        const overflowMatch = isOverflow ? d.message.match(/by (\d+px)/) : null;
+                        const tagLabel = isOverlap
+                          ? `BLOCKED ${d.overlapAreaPx}px²`
+                          : isOverflow
+                            ? overflowMatch
+                              ? `HORIZONTAL OVERFLOW (+${overflowMatch[1]})`
+                              : "HORIZONTAL OVERFLOW"
+                            : d.kind;
+                        return (
+                          <div
+                            key={idx}
+                            className={`defect-box ${selectedDefectIdx === idx ? "selected" : ""}`}
+                            style={
+                              isOverflow
+                                ? { left: "12px", top: "auto", bottom: "12px", width: "auto", height: "auto", border: "0", background: "transparent" }
+                                : { left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }
+                            }
+                            onClick={() => setSelectedDefectIdx(idx)}
+                            title={d.message}
+                          >
+                            <span
+                              className={`defect-tag ${isOverflow ? "tag-static" : isBrokenImg ? "tag-below" : ""}`}
+                            >
+                              {tagLabel}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+
+                  {viewState === "dual" ? (
                     <div className="curtain-handle" style={{ left: `${slider}%` }}>
                       <div className="curtain-knob">↔</div>
                     </div>
-                    <div className="side-label left">BROKEN BUILD</div>
-                    <div className="side-label right">FIXED BUILD</div>
-                  </>
-                ) : null}
+                  ) : null}
+                </div>
               </div>
             )}
           </div>
@@ -382,7 +436,11 @@ export function App() {
                     if (viewState === "dual" && idx !== 2) setViewState("fixed");
                   }}
                 >
-                  <img src={fr.imageDataUrl} alt={fr.label} />
+                  <img
+                    src={fr.imageDataUrl}
+                    alt={fr.label}
+                    className={isMobile ? "frame-img-mobile" : "frame-img-desktop"}
+                  />
                   <div className="frame-meta">
                     <span>0{fr.step} {fr.label}</span>
                     <span>{fr.tsMs}ms</span>
@@ -427,7 +485,7 @@ export function App() {
                 {selfTest.checks?.map((c: any) => (
                   <div key={c.id} className="link-row">
                     <span>{c.label}</span>
-                    <span className="mono" style={{ color: c.ok ? "var(--green)" : "var(--red)" }}>
+                    <span className="mono nowrap" style={{ color: c.ok ? "var(--green)" : "var(--red)" }}>
                       {c.ok ? `PASS ${c.ms}ms` : "FAIL"}
                     </span>
                   </div>
@@ -470,7 +528,8 @@ export function App() {
                   onClick={() => setSelectedDefectIdx(idx)}
                 >
                   <div className="mono" style={{ fontSize: 10, color: "var(--amber)", marginBottom: 2 }}>
-                    {d.kind} · {d.severity} · {d.confidence}
+                    {d.kind} · {d.severity}
+                    {d.confidence === "VERIFIED_HIT_TEST" ? " · VERIFIED HIT-TEST" : ""}
                   </div>
                   <div>{d.message}</div>
                 </div>
@@ -489,11 +548,11 @@ export function App() {
               <span className="mono">{twg?.projectKey || "Jira"}</span>
             </h3>
             <p className="muted" style={{ margin: "0 0 6px", fontSize: 11.5 }}>
-              {twg?.summary || "Loading related Jira issues and Confluence specs..."}
+              {SCENARIO_META[scenarioId]?.twgSummary || twg?.summary || "Loading related Jira issues and Confluence specs..."}
             </p>
             {(twg?.jiraItems || []).slice(0, 4).map((it) => (
               <div key={it.id} className="link-row">
-                <span className="mono" style={{ color: "var(--cyan)", flexShrink: 0 }}>{it.key}</span>
+                <span className="mono nowrap" style={{ color: "var(--cyan)" }}>{it.key}</span>
                 <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{it.title}</span>
               </div>
             ))}

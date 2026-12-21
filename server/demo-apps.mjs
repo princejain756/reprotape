@@ -81,7 +81,6 @@ function renderCheckoutPage(broken) {
       <div class="logo">ShopFlow Checkout</div>
       <span class="badge">${broken ? "Build #412 (Broken)" : "Build #418 (Fixed)"}</span>
     </div>
-    ${broken ? "" : `<div style="${bannerStyle}"><strong>Winter Promo Applied:</strong> 15% discount included in subtotal.</div>`}
     <div class="card">
       <div style="font-weight:700;margin-bottom:8px">Order Summary</div>
       <div class="row"><span>Cloud Storage Pro (Annual)</span><span>$180.00</span></div>
@@ -102,6 +101,7 @@ function renderCheckoutPage(broken) {
       <button id="complete-order-btn" class="cta" type="button" style="${broken ? "position:fixed;left:16px;right:16px;bottom:34px;z-index:20;width:calc(100% - 32px);" : ""}">Complete Order ($201.96)</button>
       <div id="status-msg"></div>
     </div>
+    ${broken ? "" : `<div style="${bannerStyle}"><strong>Winter Promo Applied:</strong> 15% discount included in subtotal.</div>`}
   </div>
   ${broken ? `<div id="sticky-promo-banner" style="${bannerStyle}">
     <div style="font-weight:800;font-size:15px">Flash Sale: Save 20% Today Only</div>
@@ -138,9 +138,11 @@ function renderPricingPage(broken) {
 <body>
   <div class="container">
     <div class="top">
-      <div><h1 style="margin:0;font-size:28px">GridPlan Pricing</h1><p style="margin:6px 0 0;color:#94a3b8">Transparent seat pricing for engineering teams.</p></div>
-      <div style="display:flex;align-items:center;gap:12px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div><h1 style="margin:0;font-size:28px">GridPlan Pricing</h1><p style="margin:6px 0 0;color:#94a3b8">Transparent seat pricing for engineering teams.</p></div>
         ${badImg}
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
         <button id="annual-toggle" type="button">Billing: Monthly</button>
       </div>
     </div>
@@ -165,12 +167,12 @@ function renderPricingPage(broken) {
 
 function renderSettingsPage(broken) {
   const toastHtml = broken
-    ? `<div id="blocking-toast" style="position:fixed;right:24px;bottom:24px;width:360px;height:110px;z-index:999;background:#b91c1c;color:#fff;border-radius:12px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.55)">
+    ? `<div id="blocking-toast" style="position:fixed;left:160px;bottom:24px;width:360px;height:102px;z-index:999;background:#b91c1c;color:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.55)">
          <div style="font-weight:800">Maintenance Notice</div>
-         <div style="font-size:12px;margin-top:4px;opacity:.92">Read-only window scheduled Sunday 02:00 UTC.</div>
+         <div style="font-size:12px;margin-top:3px;opacity:.92">Read-only window scheduled Sunday 02:00 UTC.</div>
        </div>`
-    : `<div id="nonblocking-toast" style="position:fixed;left:24px;bottom:24px;width:320px;z-index:10;background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:10px;padding:12px 14px;font-size:12px">
-         All workspace changes are saved automatically.
+    : `<div id="nonblocking-toast" style="position:fixed;right:48px;bottom:36px;width:340px;z-index:10;background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:10px;padding:12px 14px;font-size:12px">
+         <strong style="color:#34d399">All set:</strong> Workspace changes save automatically.
        </div>`;
   return `<!doctype html>
 <html lang="en">
@@ -183,7 +185,7 @@ function renderSettingsPage(broken) {
   body{margin:0;font-family:Inter,-apple-system,sans-serif;background:#0f172a;color:#f1f5f9;min-height:100vh;padding:32px}
   .panel{max-width:960px;margin:0 auto;background:#111827;border:1px solid #1f2937;border-radius:14px;padding:24px}
   input{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:#fff;margin:6px 0 14px}
-  #save-settings-btn{position:fixed;right:48px;bottom:48px;z-index:20;padding:13px 24px;border:0;border-radius:10px;background:#38bdf8;color:#082f49;font-weight:800;font-size:14px;cursor:pointer}
+  #save-settings-btn{position:fixed;left:192px;bottom:96px;z-index:20;padding:16px 24px;border:0;border-radius:10px;background:#38bdf8;color:#082f49;font-weight:800;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
