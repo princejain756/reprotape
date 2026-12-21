@@ -29,7 +29,7 @@ ReproTape runs a real **Google Chrome / Playwright** engine behind an Atlassian 
 
 ## Live Endpoints & Demo Scenarios
 
-- **Public Demo Video (YouTube)**: [https://www.youtube.com/watch?v=38rFmQ2c-VY](https://www.youtube.com/watch?v=38rFmQ2c-VY) (`2m 19s`, 1080p interactive walkthrough)
+- **Public Demo Video (YouTube)**: [https://www.youtube.com/watch?v=cTVZNovFqQs](https://www.youtube.com/watch?v=cTVZNovFqQs) (`2m 02s`, 1080p interactive walkthrough, voiced by Prince Jain)
 - Remote Agent Base URL: `https://reprotape.prince.sh`
 - Health Check: `https://reprotape.prince.sh/health`
 - Live Self-Test: `https://reprotape.prince.sh/api/selftest`

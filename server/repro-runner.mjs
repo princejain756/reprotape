@@ -155,7 +155,16 @@ async function detectDomDefects(page) {
         const iy2 = Math.min(r.bottom, br.bottom);
         const area = Math.max(0, Math.round((ix2 - ix1) * (iy2 - iy1)));
         const sel = ctrl.id ? `#${ctrl.id}` : `${ctrl.tagName.toLowerCase()}("${(ctrl.textContent || "").trim().slice(0, 28)}")`;
-        const bSel = blocker.id ? `#${blocker.id}` : `${blocker.tagName.toLowerCase()}.${[...blocker.classList].slice(0, 2).join(".")}`;
+        let namedBlocker = blocker;
+        while (namedBlocker && namedBlocker !== document.body && !namedBlocker.id && namedBlocker.classList.length === 0) {
+          namedBlocker = namedBlocker.parentElement;
+        }
+        const bTarget = namedBlocker && namedBlocker !== document.body ? namedBlocker : blocker;
+        const bSel = bTarget.id
+          ? `#${bTarget.id}`
+          : bTarget.classList.length > 0
+            ? `${bTarget.tagName.toLowerCase()}.${[...bTarget.classList].slice(0, 2).join(".")}`
+            : bTarget.tagName.toLowerCase();
         const bZ = window.getComputedStyle(blocker).zIndex;
         const cZ = style.zIndex;
         defects.push({

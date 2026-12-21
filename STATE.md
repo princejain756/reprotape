@@ -7,6 +7,7 @@
 - **Live Backend**: `https://reprotape.prince.sh` (`reprotape.service` systemd on `31.97.202.108`)
 - **Live Demo Targets**: `https://demo.reprotape.prince.sh` (`/checkout-broken`, `/checkout-fixed`, `/pricing-broken`, `/pricing-fixed`, `/settings-broken`, `/settings-fixed`)
 - **Reference Jira URL**: `https://recalldrill-prince26.atlassian.net/jira/apps/c010003c-d0ad-48b6-ba12-0640491c6517/8630c07d-6f24-4085-87de-c2bbd4066f23`
-- **Public Demo Video**: `https://www.youtube.com/watch?v=38rFmQ2c-VY` (`@princejain756`, `Public`, `139.29s`, `1920x1080`, Kokoro TTS + Groq Whisper verified)
-- **GitHub Repo**: `https://github.com/princejain756/reprotape` (`f8dd607`+)
+- **Public Demo Video**: `https://www.youtube.com/watch?v=cTVZNovFqQs` (`@princejain756`, `Public`, `122.0s`, `1920x1080`, Prince Jain ElevenLabs `eleven_v4` voiceover `AMYtAh0F0P3iH1uImfZh` + `spirit_of_fire.mp3`)
+- **UI Version**: `v2.12.0` (flat light-matte workbench, default side-by-side + optional curtain slider, bundled `Inter` + `JetBrains Mono`, zero gradients, zero raw enums, `0` DOM QA errors)
+- **GitHub Repo**: `https://github.com/princejain756/reprotape`
 - **Devpost Submission**: `https://devpost.com/software/reprotape` (`Submitted 5/5 steps done`, ID `1357981-reprotape`, `Apps for Software Teams` + `Best Agents - Rovo/Assignable agents`)
