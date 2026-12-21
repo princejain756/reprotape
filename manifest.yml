@@ -1,0 +1,171 @@
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/c010003c-d0ad-48b6-ba12-0640491c6517
+  rovo:
+    tag: repro
+    keywords:
+      - bug
+      - repro
+      - playwright
+      - visual-diff
+      - qa
+    description: Autonomous browser bug reproduction and visual diff verification agent for Jira and Confluence.
+
+modules:
+  jira:globalPage:
+    - key: reprotape-studio
+      resource: studio-ui
+      resolver:
+        function: resolver-fn
+      title: ReproTape Studio
+
+  jira:issuePanel:
+    - key: reprotape-issue-panel
+      resource: studio-ui
+      resolver:
+        function: resolver-fn
+      title: ReproTape Bug Reproducer
+      icon: https://reprotape.prince.sh/favicon.ico
+
+  confluence:contentBylineItem:
+    - key: reprotape-spec-check
+      resource: studio-ui
+      resolver:
+        function: resolver-fn
+      title: ReproTape Spec Drift
+      tooltip: Verify live UI against this Confluence specification
+      icon: https://reprotape.prince.sh/favicon.ico
+
+  rovo:agentConnector:
+    - key: reprotape-connector
+      name: ReproTape Remote Agent
+      description: Externally hosted headless Chromium bug reproduction and visual diff agent connected via A2A 1.0 JSON-RPC.
+      productContexts:
+        - jira
+      protocols:
+        agent2Agent:
+          version: "1.0"
+          jsonRpcTransport:
+            endpoint: reprotape-a2a-endpoint
+            streaming: true
+
+  endpoint:
+    - key: reprotape-a2a-endpoint
+      remote: reprotape-remote
+      route:
+        path: /a2a/json-rpc
+      auth:
+        appUserToken:
+          enabled: true
+
+  rovo:skill:
+    - key: bug-repro-skill
+      source:
+        dir: skills/bug-repro
+      dependencies:
+        tools:
+          - reproduce-bug
+          - verify-fix
+          - correlate-regression
+
+  rovo:agent:
+    - key: reprotape-agent
+      name: ReproTape QA Agent
+      description: Reproduces Jira UI bugs in real headless Chromium, flags DOM click obstructions and HTTP errors, and correlates regressions across Teamwork Graph.
+      prompt: |
+        You are ReproTape, an autonomous bug-reproduction agent inside Jira and Confluence.
+        Always call reproduce-bug or verify-fix before stating whether a UI defect reproduces or is fixed.
+        Call correlate-regression to surface related Jira work items and Confluence specs via Teamwork Graph.
+      conversationStarters:
+        - "Reproduce the mobile checkout overlap bug"
+        - "Verify if the checkout fix passes cleanly"
+        - "Correlate related Jira regressions and specs"
+      actions:
+        - reproduce-bug
+        - verify-fix
+        - correlate-regression
+      skills:
+        - bug-repro-skill
+
+  action:
+    - key: reproduce-bug
+      name: Reproduce UI bug in Chromium
+      function: reproduce-bug-fn
+      actionVerb: GET
+      description: Runs real headless Chromium on a demo scenario or public HTTPS URL and reports hit-tested DOM overlaps, overflow, broken images, console errors, and HTTP >= 400 responses.
+      inputs:
+        scenarioId:
+          title: Scenario ID
+          type: string
+          required: false
+          description: checkout, pricing, or settings
+        customUrl:
+          title: Custom URL
+          type: string
+          required: false
+          description: Optional public HTTPS URL to inspect
+    - key: verify-fix
+      name: Verify patched build cleanly
+      function: verify-fix-fn
+      actionVerb: GET
+      description: Re-runs real headless Chromium against a fixed scenario build or patched URL to prove zero regressions.
+      inputs:
+        scenarioId:
+          title: Scenario ID
+          type: string
+          required: false
+          description: checkout, pricing, or settings
+        customUrl:
+          title: Custom URL
+          type: string
+          required: false
+          description: Optional patched HTTPS URL
+    - key: correlate-regression
+      name: Correlate regression in Teamwork Graph
+      function: correlate-fn
+      actionVerb: GET
+      description: Queries Atlassian Teamwork Graph and Confluence pages to find related tickets, owning teams, and specs for the active project.
+      inputs:
+        query:
+          title: Search Keyword
+          type: string
+          required: false
+          description: Optional keyword like checkout or pricing
+
+  function:
+    - key: resolver-fn
+      handler: index.resolverHandler
+    - key: reproduce-bug-fn
+      handler: index.reproduceBugAction
+    - key: verify-fix-fn
+      handler: index.verifyFixAction
+    - key: correlate-fn
+      handler: index.correlateRegressionAction
+
+remotes:
+  - key: reprotape-remote
+    baseUrl: https://reprotape.prince.sh
+    operations:
+      - fetch
+      - compute
+
+resources:
+  - key: studio-ui
+    path: static/studio/dist
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:page:confluence
+    - read:space:confluence
+    - read:graph:issue:jira
+    - read:graph:project:jira
+    - read:graph:team:atlassian
+    - read:graph:user:atlassian
+  external:
+    fetch:
+      backend:
+        - address: reprotape.prince.sh
+      client: []

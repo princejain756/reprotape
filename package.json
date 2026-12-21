@@ -1,0 +1,22 @@
+{
+  "name": "reprotape-codegeist-2026",
+  "version": "1.0.0",
+  "description": "Autonomous headless Chromium bug reproduction, interactive visual diff curtain, and A2A 1.0 assignable agent for Jira (Codegeist 2026).",
+  "license": "Apache-2.0",
+  "author": "Prince Jain",
+  "private": true,
+  "scripts": {
+    "test": "npx tsx --test tests/engine.test.ts",
+    "typecheck": "npx tsc --noEmit",
+    "build:ui": "cd static/studio && npm run build"
+  },
+  "dependencies": {
+    "@forge/api": "^6.0.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

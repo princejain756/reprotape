@@ -1,0 +1,11 @@
+# ReproTape State (Codegeist 2026)
+
+- **App ID**: `ari:cloud:ecosystem::app/c010003c-d0ad-48b6-ba12-0640491c6517`
+- **Developer Space**: `Prince Jain Lab` (`da343d23-a87b-4a94-828e-26cc95a4bae9`)
+- **Distribution Status**: `Sharing with anyone` (verified live)
+- **Judge Shareable Installation Link (Jira Cloud)**: `https://developer.atlassian.com/console/install/c010003c-d0ad-48b6-ba12-0640491c6517?signature=AYABeCDTQr80exvciDhe8iXcUvcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBGJlRJ3W0cuCGKEQ0f3%2FouwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDDyZrh7SNrKrrQ9rygIBEIA7MxIy2SmtTQ94QTULI3Fjke9ISW8s0sfPs5R8WH5ukEJMUMoapdtWLvT%2F7GcXCVQXYUNDQTYipY76guEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFd3eKkr8%2FujOgIsX41A9cSAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMwhGdElWPcx916L4zAgEQgDuPHfY6ypIBZDWou6Jf8jhJ7bjeyFFDPB0ENXWbbhdLiyPUBAMaYV7e1J9AENsTIDUm%2BTcL3MkzPYK%2BDAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAQZQX0SRixhmuuXv5zGSD40AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAx0BK8YBVTwGvdtiTsCARCAO2VV6NLz7%2BSRb329sJgOFoOU1U2Q7zyZgRer01ctggWVsrQFxEyBLvCWuMeXhMUnaV0MJJFXKkThWGUlAgAAAAAMAAAQAAAAAAAAAAAAAAAAAAeEU1fJx%2F95jczrJnLLonf%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJOp8lR7ojh1PY046WWGqDhea25ruToqQ2%2FPsz1YucudErsMDFikggnlEKEbvtAYJ9obNEPKT%2FmPO0p2lPiKn4SgcM%3D&product=jira`
+- **Live Backend**: `https://reprotape.prince.sh` (`reprotape.service` systemd on `31.97.202.108`)
+- **Live Demo Targets**: `https://demo.reprotape.prince.sh` (`/checkout-broken`, `/checkout-fixed`, `/pricing-broken`, `/pricing-fixed`, `/settings-broken`, `/settings-fixed`)
+- **Reference Jira URL**: `https://recalldrill-prince26.atlassian.net/jira/apps/c010003c-d0ad-48b6-ba12-0640491c6517/8630c07d-6f24-4085-87de-c2bbd4066f23`
+- **GitHub Repo**: `https://github.com/princejain756/reprotape` (pending push)
+- **Devpost Target**: `Apps for Software Teams` + `Best Agents - Rovo/Assignable agents`
